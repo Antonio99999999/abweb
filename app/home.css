@@ -23,6 +23,13 @@
 .case-teaser{margin-top:48px;padding-top:36px;border-top:1px solid var(--border)}
 .case-teaser p:not(.eyebrow){max-width:640px;color:var(--muted);font-size:16px;line-height:1.6;margin:0 0 14px}
 
+/* Sezione recensioni: link veri a Trustpilot e Google, senza punteggi scritti a mano nel
+   markup (cambiano nel tempo) — chi clicca vede il dato aggiornato direttamente alla fonte. */
+.reviews-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px}
+.review-badge{display:flex;flex-direction:column;gap:6px;padding:20px 26px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);font-weight:700;transition:transform .18s ease,border-color .18s ease}
+.review-badge:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ink) 22%,var(--border))}
+.review-badge span{font-size:11px;font-weight:800;letter-spacing:.09em;color:var(--accent-strong)}
+
 /* Sezione 4 — Sedia: layout a due colonne riusando .case-proof/.case-proof-copy (testo +
    checklist) e <SediaVideo> (Fase 4) per il video di prodotto. */
 .sedia-showcase{background:var(--bg);padding:48px 0 96px}

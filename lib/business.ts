@@ -15,11 +15,11 @@ export const BUSINESS = {
   email: "ab.agenziaweb@gmail.com",
   telephone: "+39 380 1881262",
   logo: "https://www.abagenziaweb.it/brand/abwebagency-logo.png",
-  description: "Siti web, automazioni e acquisizione clienti per ristoranti e attività locali.",
+  description: "Creazione di siti web, gestionali e automazioni per ristoranti e attività di accoglienza: pizzerie, case vacanza, B&B e altre strutture ricettive.",
   areaServed: [
     { "@type": "City" as const, name: "Torino" },
     { "@type": "Country" as const, name: "Italia" },
   ],
-  sameAs: ["https://instagram.com/ab_webagency", "https://maps.app.goo.gl/xY5T7HaKe6tWUrXK7"],
+  sameAs: ["https://instagram.com/ab_webagency", "https://maps.app.goo.gl/xY5T7HaKe6tWUrXK7", "https://it.trustpilot.com/review/abagenziaweb.it"],
   founder: { "@type": "Person" as const, name: "Antonio Pio Brattoli" },
 };
