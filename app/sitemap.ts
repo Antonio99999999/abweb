@@ -9,6 +9,7 @@ const staticPages: { route: string; lastModified: string }[] = [
   { route: "/servizi", lastModified: "2026-08-04" },
   { route: "/siti-web-ristoranti", lastModified: "2026-08-04" },
   { route: "/siti-web-ristoranti-torino", lastModified: "2026-08-04" },
+  { route: "/siti-web-ricettivita", lastModified: "2026-11-05" },
   { route: "/automazioni-ristoranti", lastModified: "2026-07-31" },
   { route: "/seo-locale-ristoranti", lastModified: "2026-08-04" },
   { route: "/casi-studio", lastModified: "2026-07-31" },
