@@ -10,6 +10,7 @@ import "./quote-mobile.css";
 import "./forms.css";
 import "./contacts.css";
 import "./sedia-card.css";
+import "./interactions.css";
 import { ScrollEffects } from "@/components/scroll-effects";
 import { BUSINESS } from "@/lib/business";
 import { ORGANIZATION_ID, WEBSITE_ID, organizationSchema } from "@/lib/schema";

@@ -154,6 +154,7 @@ export default function SitiWebRistoranti() {
             <Link className="text-link" href="/siti-web-ristoranti-torino">Siti per ristoranti a Torino <span aria-hidden>→</span></Link>
             <Link className="text-link" href="/casi-studio">Guarda i casi studio <span aria-hidden>→</span></Link>
             <Link className="text-link" href="/seo-locale-ristoranti">Scopri la consulenza SEO per ristoranti <span aria-hidden>→</span></Link>
+            <Link className="text-link" href="/ordini-online-pizzerie">Ricevi ordini online dal sito, senza commissioni <span aria-hidden>→</span></Link>
           </div>
         </section>
 

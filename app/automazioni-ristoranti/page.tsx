@@ -71,6 +71,7 @@ export default function AutomazioniRistoranti() {
             <p className="eyebrow">COME LAVORIAMO</p>
             <h2>Un esempio concreto: il nostro stesso Project Planner.</h2>
             <p>Il calcolatore di preventivo di questo sito è un&apos;automazione reale, non una demo: raccoglie le richieste, le smista e restituisce una prima stima senza intervento manuale. È lo stesso principio che applichiamo al tuo ristorante, adattato ai canali che usi davvero — sito, WhatsApp, e-mail.</p>
+            <p>Per pizzerie e locali con asporto e consegna realizziamo anche un <Link className="text-link" href="/ordini-online-pizzerie">sistema di ordini online senza commissioni</Link>, con la comanda che si stampa da sola quando accetti l&apos;ordine.</p>
           </div>
         </section>
 

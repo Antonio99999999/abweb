@@ -5,8 +5,9 @@ import { blogPosts } from "@/lib/blog";
 // non generata automaticamente). Aggiorna il valore corrispondente solo quando modifichi
 // davvero i contenuti di quella pagina: non usare la data odierna a ogni deploy.
 const staticPages: { route: string; lastModified: string }[] = [
-  { route: "", lastModified: "2026-07-31" },
-  { route: "/servizi", lastModified: "2026-08-04" },
+  { route: "", lastModified: "2026-12-19" },
+  { route: "/servizi", lastModified: "2026-12-19" },
+  { route: "/ordini-online-pizzerie", lastModified: "2026-12-19" },
   { route: "/siti-web-ristoranti", lastModified: "2026-08-04" },
   { route: "/siti-web-ristoranti-torino", lastModified: "2026-08-04" },
   { route: "/siti-web-ricettivita", lastModified: "2026-11-05" },

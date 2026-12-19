@@ -37,3 +37,6 @@
 
 /* Sezione 5 — siti per ristoranti: checklist riusando lo stile .case-proof-copy. */
 .siti-section ul{margin:26px 0 0}
+/* Fascia "Ordini online" dopo il bivio Siti/Sedia: rimanda alla landing /ordini-online-pizzerie */
+.orders-band{display:grid;grid-template-columns:1.4fr auto;gap:40px;align-items:center;margin-bottom:96px;padding:40px 44px;border-radius:var(--radius);background:var(--accent-deep);color:var(--ink-inverse)}.orders-band .eyebrow{color:var(--accent)}.orders-band h2{margin:0;font-size:clamp(28px,3vw,40px);letter-spacing:-.045em;line-height:1.08}.orders-band p:not(.eyebrow){margin:14px 0 0;color:var(--muted-inverse);max-width:620px}.orders-band-actions{display:grid;gap:16px;justify-items:start}.orders-band .button{background:var(--accent);border-color:var(--accent);color:#0b1220}.orders-band .button:hover{background:#ff8a3d}.orders-band .text-link{color:#fff}.orders-band{--focus-ring:#ffad78}
+@media(max-width:800px){.orders-band{grid-template-columns:1fr;gap:24px;margin-bottom:64px;padding:30px 24px}}
