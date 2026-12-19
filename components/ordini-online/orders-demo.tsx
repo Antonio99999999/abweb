@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { Odometer } from "@/components/ordini-online/odometer";
+import { Odometer } from "@/components/ui/odometer";
 
 type DemoOrder = { id: number; items: string; total: number; mode: "Consegna" | "Ritiro"; requested: string; shifted?: { minutes: number; time: string } };
 

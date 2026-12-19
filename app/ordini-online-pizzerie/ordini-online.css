@@ -51,13 +51,6 @@
 .oo-example h3{margin:0 0 10px;font-size:18px}
 .oo-example p{margin:0 0 10px;color:#2c3a4d}
 
-/* UI: Number odometer */
-.odometer{display:inline-block;font-variant-numeric:tabular-nums}
-.odometer-track{display:inline-flex;align-items:baseline;user-select:none}
-.odometer-digit{display:inline-block;height:1.1em;line-height:1.1;overflow:hidden;vertical-align:bottom}
-.odometer-strip{display:flex;flex-direction:column;transition:transform var(--dur-slow) var(--ease-out)}
-.odometer-strip>span{height:1.1em;line-height:1.1}
-.odometer-char{display:inline-block;white-space:pre}
 
 /* Come funziona */
 .oo-steps-section{background:var(--surface)}
@@ -67,21 +60,22 @@
 .oo-flow h3{margin:26px 0 8px;font-size:21px;letter-spacing:-.03em}
 .oo-flow p{margin:0;color:var(--muted)}
 
-/* Demo ordini dentro il mockup */
+/* Demo ordini dentro il mockup. Lo schermo è alto abbastanza da contenere la pila aperta
+   (3 notifiche) e il riepilogo finale senza sovrapporli, e non cambia altezza durante la demo. */
 .oo-demo{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:40px;align-items:center;margin-top:44px}
 .oo-device{border-radius:34px;background:var(--accent-deep);padding:14px;box-shadow:var(--shadow-soft)}
 .oo-device-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px 14px;color:var(--muted-inverse);font-size:13px;font-weight:700}
 .oo-demo-badge{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--accent-highlight);color:#7c2d12;font-size:11px;font-weight:800;letter-spacing:.04em}
-.oo-device-screen{position:relative;min-height:400px;padding:16px;border-radius:24px;background:var(--surface);overflow:hidden}
-.oo-device-empty{margin:150px 20px 0;text-align:center;color:var(--muted)}
+.oo-device-screen{position:relative;min-height:460px;padding:16px;border-radius:24px;background:var(--surface);overflow:hidden}
+.oo-device-empty{margin:180px 20px 0;text-align:center;color:var(--muted)}
 .oo-stack{position:relative;height:300px;margin:0;padding:0;list-style:none;touch-action:pan-y}
 .oo-toast{--dx:0px;position:absolute;left:0;right:0;top:0;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--border);box-shadow:0 10px 24px rgba(11,18,32,.1);transform-origin:top center;
   /* UI: Toast stack — impilate con scala e offset; la più recente in cima */
   transform:translate(var(--dx),calc(var(--pos) * 12px)) scale(calc(1 - var(--pos) * .05));opacity:calc(1 - var(--pos) * .22);z-index:calc(10 - var(--pos));
   transition:transform var(--dur-base) var(--ease-spring),opacity var(--dur-base) var(--ease-out);animation:oo-toast-in var(--dur-slow) var(--ease-spring) backwards;cursor:grab;user-select:none}
 .oo-toast.is-dragging{transition:none;cursor:grabbing}
-.oo-stack.is-expanded .oo-toast{transform:translate(var(--dx),calc(var(--pos) * 100px)) scale(1);opacity:1}
-@media(hover:hover) and (pointer:fine){.oo-stack:hover .oo-toast{transform:translate(var(--dx),calc(var(--pos) * 100px)) scale(1);opacity:1}}
+.oo-stack.is-expanded .oo-toast{transform:translate(var(--dx),calc(var(--pos) * var(--oo-step,100px))) scale(1);opacity:1}
+@media(hover:hover) and (pointer:fine){.oo-stack:hover .oo-toast{transform:translate(var(--dx),calc(var(--pos) * var(--oo-step,100px))) scale(1);opacity:1}}
 @keyframes oo-toast-in{from{opacity:0;transform:translateY(-24px) scale(.96)}}
 .oo-toast-head{display:flex;justify-content:space-between;gap:10px;font-size:15px}
 .oo-toast-head>span{font-variant-numeric:tabular-nums;font-weight:800}
@@ -163,16 +157,8 @@
 .oo-pill input{position:absolute;opacity:0;pointer-events:none}
 .oo-pill label:has(input:focus-visible){outline:3px solid var(--focus-ring);outline-offset:2px}
 
-/* UI: Button to progress */
-.oo-submit{position:relative;overflow:hidden;width:100%;min-height:52px}
-.oo-submit-label{position:relative;z-index:1}
-.oo-submit-bar{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0);opacity:0}
-.oo-submit.is-sending{opacity:1!important;cursor:progress}
-.oo-submit.is-sending .oo-submit-bar{opacity:1;animation:oo-progress 2.4s var(--ease-out) forwards}
-@keyframes oo-progress{from{transform:scaleX(.05)}to{transform:scaleX(.9)}}
+.oo-submit{width:100%;min-height:52px}
 .oo-form-success{text-align:center}
-.oo-check{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--positive);color:#fff;font-size:32px;font-weight:800;animation:oo-pop var(--dur-slow) var(--ease-spring) both}
-@keyframes oo-pop{from{transform:scale(.4);opacity:0}}
 .oo-form-success h3{margin:16px 0 8px;font-size:26px}
 .oo-form-success p{margin:0;color:var(--muted)}
 
@@ -184,11 +170,11 @@
   .oo-result-compare div{flex-direction:column;gap:2px}.oo-result-compare dd{text-align:left}
   .oo-flow,.oo-included,.oo-plans{grid-template-columns:1fr}
   .oo-demo{grid-template-columns:1fr;gap:28px}
+  .oo-stack{--oo-step:116px}.oo-device-screen{min-height:520px}
   .oo-about,.oo-contact{grid-template-columns:1fr;gap:28px}
   .oo-form,.oo-form-success,.oo-plan{padding:24px 20px}
 }
 @media(prefers-reduced-motion:reduce){
-  .odometer-strip,.oo-toast,.oo-pill-thumb,.oo-pill label,.oo-included li,.oo-range input::-webkit-slider-thumb{transition:none}
-  .oo-toast,.oo-demo-summary,.oo-check{animation:none}
-  .oo-submit.is-sending .oo-submit-bar{animation:none;transform:scaleX(.6)}
+  .oo-toast,.oo-pill-thumb,.oo-pill label,.oo-included li,.oo-range input::-webkit-slider-thumb{transition:none}
+  .oo-toast,.oo-demo-summary{animation:none}
 }

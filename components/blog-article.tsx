@@ -74,5 +74,5 @@ export function AuthorBio() {
 }
 
 export function BlogCard({ post }: { post: (typeof blogPosts)[number] }) {
-  return <article className={`blog-card blog-card-${post.accent}`} data-reveal><Link href={`/blog/${post.slug}`} aria-label={`Leggi: ${post.title}`}><div className="blog-card-visual" aria-hidden><span>{post.category}</span><i /><i /><i /></div><div className="blog-card-copy"><p>{post.category}</p><h2>{post.title}</h2><p>{post.excerpt}</p><div><time dateTime={post.published}>{post.publishedLabel}</time><span>{post.readingTime}</span></div><b>Leggi l’articolo <span aria-hidden>→</span></b></div></Link></article>;
+  return <article className={`blog-card blog-card-${post.accent}`} data-category={post.category} data-reveal><Link href={`/blog/${post.slug}`} aria-label={`Leggi: ${post.title}`}><div className="blog-card-visual" aria-hidden><span>{post.category}</span><i /><i /><i /></div><div className="blog-card-copy"><p>{post.category}</p><h2>{post.title}</h2><p>{post.excerpt}</p><div><time dateTime={post.published}>{post.publishedLabel}</time><span>{post.readingTime}</span></div><b>Leggi l’articolo <span aria-hidden>→</span></b></div></Link></article>;
 }

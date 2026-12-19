@@ -1,7 +1,8 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { Odometer } from "@/components/ui/odometer";
 import {
   calculateQuote,
   durations,
@@ -20,8 +21,10 @@ import {
 
 type ChoiceItem = { id: string; label: string; price?: number };
 
+// Separatore delle migliaia scritto a mano: Intl in italiano non lo mette sui numeri di 4 cifre
+// (mostrerebbe "€1500" invece di "€1.500").
 function euro(value: number) {
-  return `€${value.toLocaleString("it-IT")}`;
+  return `€${String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`;
 }
 
 function Choice<T extends ChoiceItem>({ items, value, onChange, monthly = false }: {
@@ -88,6 +91,21 @@ export function QuoteBuilder() {
   }), [webServiceId, brandIdentity, pageId, textId, logoId, extraIds, moduleId, seoId, socialPlanId, wantsSocial, sediaPlanId, durationId]);
   const quote = useMemo(() => calculateQuote(selection), [selection]);
 
+  // Annuncio per screen reader quando la stima cambia, con un piccolo ritardo per non leggere
+  // ogni clic quando l'utente sceglie più opzioni di fila.
+  const estimateLabel = [
+    quote.initial > 0 ? `da ${euro(quote.initial)} a ${euro(quote.initialMaximum)}` : "",
+    quote.monthly > 0 ? `${euro(quote.monthly)} al mese` : "",
+  ].filter(Boolean).join(" più ") || "nessuna stima";
+  const [announcement, setAnnouncement] = useState("");
+  const lastEstimate = useRef(estimateLabel);
+  useEffect(() => {
+    if (lastEstimate.current === estimateLabel) return;
+    lastEstimate.current = estimateLabel;
+    const timer = setTimeout(() => setAnnouncement(`Stima aggiornata: ${estimateLabel}`), 700);
+    return () => clearTimeout(timer);
+  }, [estimateLabel]);
+
   const canContinue = active === "Servizi" ? !!webServiceId || brandIdentity || wantsSocial
     : active === "Sedia" ? !!sediaPlanId
     : active === "Pagine" ? !!pageId
@@ -148,6 +166,7 @@ export function QuoteBuilder() {
   }
 
   if (sent) return <section className="quote-success" role="status" aria-live="polite">
+    <span className="success-check" aria-hidden>✓</span>
     <p className="eyebrow">RICHIESTA INVIATA</p><h1>Perfetto, iniziamo da qui.</h1>
     {quote.initial > 0 && <p>Il tuo investimento iniziale indicativo è <strong>da {euro(quote.initial)} a {euro(quote.initialMaximum)}</strong>.</p>}
     {quote.monthly > 0 && <p>Il canone dei servizi scelti è <strong>{euro(quote.monthly)}/mese</strong>.</p>}
@@ -155,12 +174,21 @@ export function QuoteBuilder() {
     <p>Ti contatteremo entro un giorno lavorativo per verificare obiettivi e priorità.</p>
   </section>;
 
-  return <div className="quote-layout"><aside className="quote-aside">
+  /* UI: Mini-stima — su mobile la colonna con la stima è nascosta: la riportiamo in una riga
+     dentro la barra dei pulsanti (già sticky), sempre presente per non far saltare il layout. */
+  const miniEstimate = <p className="quote-mini-estimate"><span>La tua stima</span><b>
+    {quote.initial > 0 && <><Odometer value={euro(quote.initial)} />–<Odometer value={euro(quote.initialMaximum)} /></>}
+    {quote.initial > 0 && quote.monthly > 0 && " + "}
+    {quote.monthly > 0 && <><Odometer value={euro(quote.monthly)} />/mese</>}
+    {!quote.initial && !quote.monthly && "—"}
+  </b></p>;
+
+  return <div className="quote-layout"><p className="sr-only" aria-live="polite">{announcement}</p><aside className="quote-aside">
     <p className="eyebrow">IL TUO PROGETTO</p><p className="quote-step">{step + 1} <span>/ {steps.length}</span></p>
-    <div className="progress"><i style={{ width: `${(step + 1) / steps.length * 100}%` }} /></div><p className="muted">{active}</p>
+    <div className="progress"><i style={{ transform: `scaleX(${(step + 1) / steps.length})` }} /></div><p className="muted">{active}</p>
     <div className="estimate"><span>La tua stima</span>
-      {quote.initial > 0 && <strong>{euro(quote.initial)} – {euro(quote.initialMaximum)}</strong>}
-      {quote.monthly > 0 && <strong>{euro(quote.monthly)}<small>/mese</small></strong>}
+      {quote.initial > 0 && <strong><Odometer value={euro(quote.initial)} /> – <Odometer value={euro(quote.initialMaximum)} /></strong>}
+      {quote.monthly > 0 && <strong><Odometer value={euro(quote.monthly)} /><small>/mese</small></strong>}
       {!quote.initial && !quote.monthly && <strong>—</strong>}
       {hasSedia && quote.initialSavings > 0 && <b>Sconto iniziale: {euro(quote.initialSavings)}</b>}{hasSedia && quote.monthlySavings > 0 && <b>Risparmio sul bundle: {euro(quote.monthlySavings)}/mese</b>}
       <small>Pacchetto {quote.tier} · stima non vincolante</small>
@@ -186,7 +214,7 @@ export function QuoteBuilder() {
       {quote.initial > 0 && <div><span>Investimento iniziale</span><strong>{euro(quote.initial)} – {euro(quote.initialMaximum)}</strong></div>}
       {quote.monthly > 0 && <div><span>Servizi mensili</span><strong>{euro(quote.monthly)}/mese</strong></div>}
       {hasSedia && quote.initialSavings > 0 && <div className="saving-row"><span>Sconto iniziale sul sito e widget</span><strong>{euro(quote.initialSavings)}</strong></div>}{hasSedia && quote.monthlySavings > 0 && <div className="saving-row"><span>{bundleMonths > 0 ? "Risparmio sul bundle nella durata scelta" : "Risparmio sul bundle al mese"}</span><strong>{euro(bundleMonths > 0 ? quote.monthlySavings * bundleMonths : quote.monthlySavings)}</strong></div>}
-    </div><input className="trap-field" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" /><div className="form-grid"><label>Nome e cognome<input required name="name" autoComplete="name" /></label><label>Email<input required name="email" type="email" autoComplete="email" /></label><label>Telefono<input required name="phone" type="tel" autoComplete="tel" /></label><label>Azienda<input name="company" autoComplete="organization" /></label><label className="full">Note sul progetto<textarea name="note" rows={3} /></label></div><label className="consent"><input required type="checkbox" name="consent" /><span>Ho letto la <Link href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link> e richiedo di essere ricontattato in merito al progetto.</span></label>{error && <p className="form-error" role="alert">{error}</p>}<div className="button-row"><button type="button" className="button button-secondary" onClick={() => setStep((current) => current - 1)}>Indietro</button><button className="button" disabled={loading}>{loading ? "Invio in corso…" : "Ricevi la stima"} <span>→</span></button></div></form>}
-    {active !== "Contatto" && <><>{error && <p className="form-error" role="alert">{error}</p>}</><div className="button-row"><button type="button" className="button button-secondary" onClick={() => { setError(""); setStep((current) => Math.max(0, current - 1)); }} disabled={step === 0}>Indietro</button><button className="button" onClick={next}>{active === "Durata" ? "I tuoi dati" : "Continua"} <span>→</span></button></div></>}
+    </div><input className="trap-field" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" /><div className="form-grid"><label>Nome e cognome<input required name="name" autoComplete="name" /></label><label>Email<input required name="email" type="email" autoComplete="email" /></label><label>Telefono<input required name="phone" type="tel" autoComplete="tel" /></label><label>Azienda<input name="company" autoComplete="organization" /></label><label className="full">Note sul progetto<textarea name="note" rows={3} /></label></div><label className="consent"><input required type="checkbox" name="consent" /><span>Ho letto la <Link href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link> e richiedo di essere ricontattato in merito al progetto.</span></label>{error && <p className="form-error" role="alert">{error}</p>}<div className="button-row"><button type="button" className="button button-secondary" onClick={() => setStep((current) => current - 1)}>Indietro</button><button className={`button progress-button${loading ? " is-sending" : ""}`} disabled={loading} aria-busy={loading}><span className="progress-button-label">{loading ? "Invio in corso…" : "Ricevi la stima"} <span>→</span></span><span className="progress-button-bar" aria-hidden /></button></div></form>}
+    {active !== "Contatto" && <><>{error && <p className="form-error" role="alert">{error}</p>}</><div className="button-row">{miniEstimate}<button type="button" className="button button-secondary" onClick={() => { setError(""); setStep((current) => Math.max(0, current - 1)); }} disabled={step === 0}>Indietro</button><button className="button" onClick={next}>{active === "Durata" ? "I tuoi dati" : "Continua"} <span>→</span></button></div></>}
   </section></div>;
 }

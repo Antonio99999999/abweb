@@ -35,6 +35,12 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: {
+    // Il CSS viene incluso direttamente nell'HTML invece che in file separati che bloccano il
+    // primo disegno: l'elemento LCP (il titolo) appare prima, soprattutto su mobile. Lo
+    // consente gia' la CSP ("style-src 'unsafe-inline'").
+    inlineCss: true,
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

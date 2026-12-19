@@ -35,3 +35,18 @@
 .editorial-summary li{position:relative;padding-left:22px;color:#1e293b;line-height:1.6}
 .editorial-summary li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:#f97316}
 @media(max-width:620px){.editorial-summary{padding:22px 20px}}
+
+/* UI: Filtro per categoria (components/blog-filter.tsx). Su mobile i chip scorrono in
+   orizzontale invece di andare a capo su 4-5 righe. */
+.blog-card[hidden]{display:none}
+.blog-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.blog-chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background var(--dur-fast) ease,border-color var(--dur-fast) ease,color var(--dur-fast) ease,transform var(--dur-fast) var(--ease-out)}
+.blog-chip span{color:var(--muted);font-weight:800;font-variant-numeric:tabular-nums}
+.blog-chip:hover{border-color:var(--accent-strong)}
+.blog-chip:active{transform:scale(.96)}
+.blog-chip[aria-pressed=true]{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.blog-chip[aria-pressed=true] span{color:#ffad78}
+.blog-card.is-filter-in{animation:blog-filter-in var(--dur-base) var(--ease-out) both}
+@keyframes blog-filter-in{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:700px){.blog-filter{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 24px;padding:2px 16px 6px;scrollbar-width:none;overscroll-behavior-x:contain}.blog-filter::-webkit-scrollbar{display:none}}
+@media(prefers-reduced-motion:reduce){.blog-chip{transition:none}.blog-chip:active{transform:none}.blog-card.is-filter-in{animation:none}}

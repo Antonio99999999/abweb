@@ -53,3 +53,58 @@
   .faq details[open]>p{animation:none}
   .nav .primary-nav,.nav .primary-nav.open{transform:none}
 }
+
+/* ---- Giro 2 (dicembre 2026): basi e riscontri, dal report REPORT-MICROINTERAZIONI.md ---- */
+
+/* Scorrimento fluido sui link interni solo per chi non ha chiesto meno movimento */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Aree di tocco: i link testuali e quelli in fondo al footer sono alti 14–22 px. Un
+   pseudo-elemento trasparente allarga la zona cliccabile a ~44 px senza cambiare l'aspetto né
+   spostare il layout. */
+.text-link,.footer-bottom a{position:relative}
+.text-link::after{content:"";position:absolute;inset:-14px -6px}
+.footer-bottom a::after{content:"";position:absolute;inset:-15px -4px}
+
+/* UI: Number odometer — vedi components/ui/odometer.tsx. Solo per numeri che cambiano per
+   un'azione dell'utente (calcolatore, stima del planner), mai per prezzi fissi. */
+.odometer{display:inline-block;font-variant-numeric:tabular-nums}
+.odometer-track{display:inline-flex;align-items:baseline;user-select:none}
+.odometer-digit{display:inline-block;height:1.1em;line-height:1.1;overflow:hidden;vertical-align:bottom}
+.odometer-strip{display:flex;flex-direction:column;transition:transform var(--dur-slow) var(--ease-out)}
+.odometer-strip>span{height:1.1em;line-height:1.1}
+.odometer-char{display:inline-block;white-space:pre}
+
+/* UI: Button to progress — durante l'invio il pulsante si riempie fino al 90% e resta lì
+   finché il server non risponde: segue lo stato reale, non finge il completamento. Poi il
+   modulo mostra il ✓; in caso di errore il pulsante torna normale e compare il messaggio. */
+.progress-button{position:relative;overflow:hidden;isolation:isolate}
+.progress-button-label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:14px}
+.progress-button-bar{position:absolute;inset:0;z-index:0;background:rgba(255,255,255,.24);transform-origin:left;transform:scaleX(0);opacity:0;pointer-events:none}
+.button-light .progress-button-bar{background:color-mix(in srgb,var(--accent-deep) 16%,transparent)}
+.progress-button.is-sending{opacity:1;cursor:progress}
+.progress-button.is-sending .progress-button-bar{opacity:1;animation:button-progress 2.4s var(--ease-out) forwards}
+@keyframes button-progress{from{transform:scaleX(.05)}to{transform:scaleX(.9)}}
+
+/* UI: Conferma ✓ — il segno compare con una piccola molla quando un modulo è stato inviato */
+.success-check{display:inline-grid;place-items:center;width:56px;height:56px;margin-bottom:14px;border-radius:50%;background:#15803d;color:#fff;font-size:28px;font-weight:800;line-height:1;animation:success-pop var(--dur-slow) var(--ease-spring) both}
+@keyframes success-pop{from{transform:scale(.4);opacity:0}}
+.download-success .success-check{display:grid;width:44px;height:44px;font-size:22px}
+
+/* UI: Avanzamento dei passi del planner — la barra scorre (scaleX) invece di saltare */
+.progress i{width:100%;transform-origin:left;transition:transform var(--dur-slow) var(--ease-out)}
+
+/* UI: Video toggle — pausa/riproduci sui video Sedia (partono da soli quando sono visibili) */
+.sedia-video-toggle{position:absolute;z-index:2;top:10px;right:10px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid color-mix(in srgb,var(--border) 65%,transparent);border-radius:50%;background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);cursor:pointer;box-shadow:0 6px 16px rgba(11,18,32,.14);opacity:.85;transition:opacity var(--dur-fast) ease,transform var(--dur-fast) var(--ease-out)}
+.sedia-video-toggle:hover,.sedia-video-toggle:focus-visible{opacity:1}
+.sedia-video-toggle:active{transform:scale(.92)}
+.sedia-video-toggle:focus-visible{border-radius:50%}
+/* Icona disegnata in CSS: triangolo "play" a riposo, due barre "pausa" mentre il video scorre */
+.sedia-video-icon{width:0;height:0;margin-left:3px;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent currentColor}
+.sedia-video-toggle.is-playing .sedia-video-icon{width:11px;height:13px;margin:0;border:0;border-left:4px solid currentColor;border-right:4px solid currentColor}
+
+@media(prefers-reduced-motion:reduce){
+  .odometer-strip,.progress i,.sedia-video-toggle{transition:none}
+  .progress-button.is-sending .progress-button-bar{animation:none;transform:scaleX(.6)}
+  .success-check{animation:none}
+}

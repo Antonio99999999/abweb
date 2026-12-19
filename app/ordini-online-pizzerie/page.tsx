@@ -221,7 +221,7 @@ export default function OrdiniOnlinePizzerie() {
                 <ul><li>Nessun anticipo e nessun vincolo: disdici quando vuoi</li><li>Assistenza inclusa per tutta la durata</li><li>Bug e malfunzionamenti corretti sempre gratis</li><li>Stampante termica compresa</li><li>Dopo {ORDINI_ONLINE.buyoutMonths} canoni il sistema è tuo ({formatEuro(rentalTotal)} in totale)</li></ul>
               </article>
             </div>
-            <p className="oo-note">Dominio e hosting sono a carico del locale. Se disdici il noleggio, il servizio ordini viene disattivato e la stampante ritirata; puoi esportare prima i tuoi dati.</p>
+            <p className="oo-note">Prezzi finali: IVA non applicata (regime forfettario, art. 1 commi 54-89 L. 190/2014). Dominio e hosting sono a carico del locale. Se disdici il noleggio, il servizio ordini viene disattivato e la stampante ritirata; puoi esportare prima i tuoi dati.</p>
           </div>
         </section>
 

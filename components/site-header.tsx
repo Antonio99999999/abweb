@@ -25,7 +25,7 @@ const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : use
 // si azzererebbe a ogni navigazione e l'animazione ripartirebbe sempre da sinistra, qualunque
 // fosse la direzione reale. Vive fuori dal componente apposta, per sopravvivere al rimontaggio.
 let lastGlow = { left: 0, width: 0 };
-const GLOW_PADDING = 22; // respiro extra intorno al testo piu' lungo, cosi' il pill e' uniforme
+const GLOW_PADDING = 22; // respiro intorno al testo della voce attiva
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -38,25 +38,19 @@ export function SiteHeader() {
 
   const activeItem = navItems.find((item) => item.isActive(pathname));
 
-  // Stessa larghezza per tutte le voci (quella del testo piu' lungo + respiro), cosi' il
-  // bagliore non si restringe/allarga scorrendo: contiene sempre il testo, mai al limite.
-  const glowWidth = useCallback(() => {
-    const widths = Object.values(linkRefs.current)
-      .filter((el): el is HTMLAnchorElement => !!el)
-      .map((el) => el.getBoundingClientRect().width);
-    return widths.length ? Math.max(...widths) + GLOW_PADDING : 0;
-  }, []);
-
+  // Larghezza della singola voce + respiro. Prima era uguale per tutte (quella della voce piu'
+  // lunga): sulle voci corte come "Blog" il bagliore arrivava a toccare la voce accanto. La
+  // transizione su width in header.css fa si' che il passaggio tra voci resti morbido.
   const moveGlowTo = useCallback((el: HTMLAnchorElement | null | undefined) => {
     if (!el || !navRef.current) return;
     const navBox = navRef.current.getBoundingClientRect();
     const linkBox = el.getBoundingClientRect();
-    const width = glowWidth();
+    const width = linkBox.width + GLOW_PADDING;
     const center = linkBox.left - navBox.left + linkBox.width / 2;
     const next = { left: center - width / 2, width };
     lastGlow = next;
     setGlow({ ...next, visible: true });
-  }, [glowWidth]);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") close(); };

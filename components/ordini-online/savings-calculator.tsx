@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Odometer } from "@/components/ordini-online/odometer";
+import { Odometer } from "@/components/ui/odometer";
 import { calculateSavings, DEFAULT_INPUT, formatEuro, ORDINI_ONLINE, type SavingsInput } from "@/lib/ordini-online";
 
 type Field = { key: keyof SavingsInput; label: string; min: number; max: number; step: number; unit: (v: number) => string };

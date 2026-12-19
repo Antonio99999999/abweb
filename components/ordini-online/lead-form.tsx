@@ -44,7 +44,7 @@ export function LeadForm() {
   if (status === "sent") {
     return (
       <div className="oo-form-success" role="status">
-        <span className="oo-check" aria-hidden>✓</span>
+        <span className="success-check" aria-hidden>✓</span>
         <h3>Richiesta inviata</h3>
         <p>Grazie! Ti ricontattiamo entro un giorno lavorativo per fissare la demo. Se preferisci, scrivici subito su WhatsApp.</p>
       </div>
@@ -85,9 +85,9 @@ export function LeadForm() {
 
       {/* UI: Button to progress — il pulsante diventa una barra di avanzamento durante l'invio;
           a invio riuscito lascia il posto al messaggio ✓, in caso di errore torna pulsante. */}
-      <button className={`button oo-submit${status === "sending" ? " is-sending" : ""}`} type="submit" disabled={status === "sending"} aria-busy={status === "sending"}>
-        <span className="oo-submit-label">{status === "sending" ? "Invio in corso…" : "Richiedi una demo"}</span>
-        <span className="oo-submit-bar" aria-hidden />
+      <button className={`button progress-button oo-submit${status === "sending" ? " is-sending" : ""}`} type="submit" disabled={status === "sending"} aria-busy={status === "sending"}>
+        <span className="progress-button-label">{status === "sending" ? "Invio in corso…" : "Richiedi una demo"}</span>
+        <span className="progress-button-bar" aria-hidden />
       </button>
       {status === "error" && <p className="form-error" role="alert">{error}</p>}
     </form>
