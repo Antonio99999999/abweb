@@ -14,6 +14,16 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "tavolate-menu-fisso-prenotazioni",
+    category: "Gestione prenotazioni",
+    title: "Tavolate con menù fisso: il tempo perso al telefono",
+    excerpt: "Cene aziendali di Natale e altri gruppi: una simulazione delle chiamate per una sola tavolata, quanto pesano in un mese e come farle gestire a una pagina dedicata.",
+    published: "2026-12-20",
+    publishedLabel: "20 dicembre 2026",
+    readingTime: "9 min",
+    accent: "green",
+  },
+  {
     slug: "commissioni-app-consegna-pizzeria",
     category: "Ordini online",
     title: "Commissioni Glovo e app di consegna per pizzerie",

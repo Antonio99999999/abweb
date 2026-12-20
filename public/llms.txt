@@ -27,6 +27,7 @@
 
 ## Blog e guide
 - [Blog](https://www.abagenziaweb.it/blog): guide pratiche su siti, prenotazioni, Google e gestionali per ristoranti.
+- [Tavolate con menù fisso: il tempo perso al telefono](https://www.abagenziaweb.it/blog/tavolate-menu-fisso-prenotazioni): simulazione delle chiamate per una cena aziendale con menù fisso (circa 5 contatti e 40 minuti per tavolata, ipotesi), costo delle interruzioni in servizio, regole pratiche e pagina di prenotazione dedicata con scelte e modifiche fatte dal cliente.
 - [Commissioni Glovo e app di consegna per pizzerie](https://www.abagenziaweb.it/blog/commissioni-app-consegna-pizzeria): quanto trattengono le piattaforme di consegna (listino pubblico Glovo Italia: 30% con consegna Glovo, 15% asporto), calcolo su mese, anno e margine, quando conviene un sistema di ordini proprio.
 - [Clienti abituali: come farli ordinare dal tuo sito](https://www.abagenziaweb.it/blog/clienti-abituali-ordini-sito): dove intercettare i clienti che ordinano già (telefono, banco, cartone, profilo Google, Instagram), cosa offrire, errori da evitare e come misurare la quota di ordini diretti.
 - [QR sul cartone della pizza: come usarlo per gli ordini](https://www.abagenziaweb.it/blog/qr-cartone-pizza-ordini): dove far puntare il QR, come stamparlo perché si legga (quiet zone, contrasto, prova di stampa), cosa scriverci accanto e come misurarlo con link distinti.

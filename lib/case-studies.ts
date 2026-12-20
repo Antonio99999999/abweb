@@ -45,7 +45,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     images: [{ src: "/clients/benvenuti-al-sud.svg", alt: "Benvenuti al Sud" }],
     relatedServiceIds: ["siti", "automazioni"],
-    relatedArticleSlugs: ["ridurre-no-show-ristorante", "sito-ristorante-prenotazioni-dirette"],
+    relatedArticleSlugs: ["tavolate-menu-fisso-prenotazioni", "ridurre-no-show-ristorante", "sito-ristorante-prenotazioni-dirette"],
     ctaHref: "/metodo-mastro",
   },
   {
