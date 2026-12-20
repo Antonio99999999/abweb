@@ -46,4 +46,5 @@ export function calculateSavings(input: SavingsInput) {
 // Formato manuale e non Intl: in it-IT Intl non separa le migliaia nei numeri a 4 cifre
 // ("1755" ma "11.700"), e in una pagina di numeri l'incoerenza si nota. Così è sempre "1.755 €".
 export const formatNumber = (value: number) => String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-export const formatEuro = (value: number) => `${formatNumber(value)} €`;
+// Spazio non separabile tra cifra ed euro: il simbolo non va mai a capo da solo
+export const formatEuro = (value: number) => `${formatNumber(value)}\u00A0€`;

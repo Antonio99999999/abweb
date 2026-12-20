@@ -50,3 +50,18 @@
 @keyframes blog-filter-in{from{opacity:0;transform:translateY(8px)}}
 @media(max-width:700px){.blog-filter{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 24px;padding:2px 16px 6px;scrollbar-width:none;overscroll-behavior-x:contain}.blog-filter::-webkit-scrollbar{display:none}}
 @media(prefers-reduced-motion:reduce){.blog-chip{transition:none}.blog-chip:active{transform:none}.blog-card.is-filter-in{animation:none}}
+
+/* Tabelle negli articoli: scorrono di lato su mobile invece di stringere le colonne */
+.editorial-table-wrap{overflow-x:auto;margin:24px 0;border:1px solid var(--line);border-radius:16px;overscroll-behavior-x:contain}
+.editorial-table-wrap:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+.editorial-table-wrap table{width:100%;min-width:520px;border-collapse:collapse;font-size:15px}
+.editorial-table-wrap th,.editorial-table-wrap td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.editorial-table-wrap thead th{background:var(--cloud);font-size:13px;letter-spacing:.02em}
+.editorial-table-wrap tbody tr:last-child th,.editorial-table-wrap tbody tr:last-child td{border-bottom:0}
+.editorial-table-wrap td{font-variant-numeric:tabular-nums}
+.editorial-table-wrap caption{caption-side:bottom;padding:10px 14px;color:var(--muted);font-size:13px;text-align:left}
+
+/* Link nel testo degli articoli: riconoscibili come link (prima ereditavano colore e niente
+   sottolineatura dal reset globale, e i collegamenti alle pagine dei servizi non si vedevano) */
+.editorial-body section:not(.editorial-sources) :is(p,li) a:not(.button):not(.text-link),.editorial-callout a{color:var(--accent-strong);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-thickness var(--dur-fast) ease}
+.editorial-body section:not(.editorial-sources) :is(p,li) a:not(.button):not(.text-link):hover,.editorial-callout a:hover{text-decoration-thickness:2px}

@@ -175,7 +175,7 @@ export default function SitiWebRistoranti() {
             <Link className="button button-light" href="/preventivo">Calcola il tuo investimento <span aria-hidden>→</span></Link>
           </div>
         </section>
-      <RelatedGuides slugs={["sito-ristorante-prenotazioni-dirette", "menu-digitale-ristorante", "domande-clienti-prima-di-prenotare"]} />
+      <RelatedGuides slugs={["sito-ristorante-prenotazioni-dirette", "menu-digitale-ristorante", "domande-clienti-prima-di-prenotare", "clienti-abituali-ordini-sito"]} />
 </main>
       <SiteFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />

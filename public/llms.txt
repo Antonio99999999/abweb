@@ -27,6 +27,11 @@
 
 ## Blog e guide
 - [Blog](https://www.abagenziaweb.it/blog): guide pratiche su siti, prenotazioni, Google e gestionali per ristoranti.
+- [Commissioni Glovo e app di consegna per pizzerie](https://www.abagenziaweb.it/blog/commissioni-app-consegna-pizzeria): quanto trattengono le piattaforme di consegna (listino pubblico Glovo Italia: 30% con consegna Glovo, 15% asporto), calcolo su mese, anno e margine, quando conviene un sistema di ordini proprio.
+- [Clienti abituali: come farli ordinare dal tuo sito](https://www.abagenziaweb.it/blog/clienti-abituali-ordini-sito): dove intercettare i clienti che ordinano già (telefono, banco, cartone, profilo Google, Instagram), cosa offrire, errori da evitare e come misurare la quota di ordini diretti.
+- [QR sul cartone della pizza: come usarlo per gli ordini](https://www.abagenziaweb.it/blog/qr-cartone-pizza-ordini): dove far puntare il QR, come stamparlo perché si legga (quiet zone, contrasto, prova di stampa), cosa scriverci accanto e come misurarlo con link distinti.
+- [Stampante comande per ordini online: cosa serve](https://www.abagenziaweb.it/blog/stampante-comande-ordini-online): stampante termica da 80 mm, collegamento, perché la stampa dal browser non basta, contenuto della comanda, carta termica senza BPA e cosa fare se si blocca.
+- [Lista clienti e promozioni: cosa può fare una pizzeria](https://www.abagenziaweb.it/blog/lista-clienti-pizzeria-gdpr): dati dell’ordine e consenso al marketing, soft spam solo per email, WhatsApp, revoca ed errori da evitare secondo GDPR e linee guida del Garante.
 - [Misurare le prenotazioni che arrivano dal sito](https://www.abagenziaweb.it/blog/misurare-prenotazioni-sito-ristorante): Visita, click sul pulsante di prenotazione e prenotazione confermata: come misurare i tre passaggi con Google Analytics 4 e Search Console.
 - [Turni, durata dei tavoli e lista d’attesa](https://www.abagenziaweb.it/blog/turni-durata-tavoli-lista-attesa): Regole semplici per turni, durata dei tavoli e lista d’attesa, da verificare sul servizio reale per evitare overbooking e tavoli vuoti.
 - [Migrare da un gestionale di prenotazioni senza perdere dati](https://www.abagenziaweb.it/blog/migrare-gestionale-prenotazioni): Inventario, esportazione verificata, convivenza dei sistemi e checklist per cambiare gestionale senza perdere clienti e consensi.

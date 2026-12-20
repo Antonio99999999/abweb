@@ -82,7 +82,7 @@ export default function AutomazioniRistoranti() {
             <Link className="button button-light" href="/preventivo">Calcola il tuo investimento <span aria-hidden>→</span></Link>
           </div>
         </section>
-      <RelatedGuides slugs={["telefono-whatsapp-gestionale-prenotazioni", "turni-durata-tavoli-lista-attesa"]} />
+      <RelatedGuides slugs={["telefono-whatsapp-gestionale-prenotazioni", "turni-durata-tavoli-lista-attesa", "stampante-comande-ordini-online", "lista-clienti-pizzeria-gdpr"]} />
 </main>
       <SiteFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />

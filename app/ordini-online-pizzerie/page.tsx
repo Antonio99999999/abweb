@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RelatedGuides } from "@/components/related-guides";
 import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -241,6 +242,8 @@ export default function OrdiniOnlinePizzerie() {
           <div className="section-intro"><p className="eyebrow">DOMANDE FREQUENTI</p><h2 id="faq-titolo">Le domande dei ristoratori</h2></div>
           <div>{faq.map((item) => <details key={item.question}><summary>{item.question}<span aria-hidden>+</span></summary><p>{item.answer}</p></details>)}</div>
         </section>
+
+        <RelatedGuides slugs={["commissioni-app-consegna-pizzeria", "clienti-abituali-ordini-sito", "qr-cartone-pizza-ordini", "stampante-comande-ordini-online", "lista-clienti-pizzeria-gdpr"]} />
 
         <section className="section oo-contact-section" id="richiedi-demo" aria-labelledby="richiedi-demo-titolo">
           <div className="shell oo-contact">
